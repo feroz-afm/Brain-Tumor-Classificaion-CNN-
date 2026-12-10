@@ -53,3 +53,12 @@ def encode_labels(y, labels) -> np.ndarray:
         raise ValueError(f"unknown labels: {unknown}")
     idx = np.array([labels.index(v) for v in y])
     return np.eye(len(labels), dtype="float32")[idx]
+
+
+def split(X, y, cfg: Config):
+    """Shuffle, then hold out ``cfg.test_size`` for testing (random_state 101)."""
+    from sklearn.model_selection import train_test_split
+    from sklearn.utils import shuffle
+
+    X, y = shuffle(X, y, random_state=cfg.random_state)
+    return train_test_split(X, y, test_size=cfg.test_size, random_state=cfg.random_state)
