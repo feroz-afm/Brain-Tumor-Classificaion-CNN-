@@ -13,3 +13,6 @@
 - Srivastava, N. et al. (2014). *Dropout: a simple way to prevent neural networks from overfitting.* JMLR 15.
 - Kingma, D. P. & Ba, J. (2015). *Adam: a method for stochastic optimization.* ICLR.
 - He, K. et al. (2016). *Deep residual learning for image recognition.* CVPR. (A natural next step for transfer learning.)
+
+## How this project relates
+This repository is a **from-scratch CNN baseline** on the Kaggle 4-class dataset. Most published work gets higher accuracy with **transfer learning** (VGG, ResNet, EfficientNet pre-trained on ImageNet) and with stricter patient-level splits. Those are the planned next steps listed in the README.
