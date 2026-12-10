@@ -11,3 +11,16 @@
 | **Total** | | **2,870** | **394** | **3,264** |
 
 The notebook loads all **3,264** images (its printed array shape is `(3264, 150, 150, 3)`).
+
+## How the notebook uses it
+1. Every image is read with OpenCV (BGR, 3 channels) and resized to **150 × 150**.
+2. **Training and Testing folders are merged**, shuffled (`random_state=101`) and re-split **90 / 10**. This gives 2,937 training and 327 test images.
+3. Keras `validation_split=0.1` holds out the last 10 % of the training array (~294 images) for validation during training.
+
+| Split | Images |
+|---|---:|
+| Train (fit) | ~2,643 |
+| Validation | ~294 |
+| Test | 327 |
+
+Test-set class counts (from the confusion matrix): glioma 93, meningioma 95, no tumor 52, pituitary 87.
