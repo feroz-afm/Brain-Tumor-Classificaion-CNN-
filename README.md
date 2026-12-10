@@ -16,3 +16,9 @@
   <img src="https://img.shields.io/badge/Kaggle-Notebook-20BEFF?logo=kaggle&logoColor=white" alt="Kaggle">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue" alt="License"></a>
 </p>
+
+## 📌 Overview
+
+Brain tumors are diagnosed from MRI scans read by specialist radiologists, and the tumor **type** decides the treatment. This project trains a compact **8-layer CNN (1.28 M parameters)** on 3,264 MRI slices. It sorts each image into **glioma, meningioma, pituitary tumor or no tumor**, and reaches **89.0 % accuracy** on a held-out test split. Pituitary tumors are recognised almost perfectly (F1 0.98).
+
+The original Kaggle notebook has been turned into a clean, tested Python package with scripts to **train, evaluate and predict**, plus full documentation of the data, the model, the results and their limits.
