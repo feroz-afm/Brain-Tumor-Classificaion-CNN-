@@ -94,3 +94,24 @@ Details: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/ARCHITECTURE.md`
 | 926 | 937 | 500 | 901 | **3,264** |
 
 The notebook merges the original Training/Testing folders and re-splits them 90/10. See [`docs/DATASET.md`](docs/DATASET.md).
+
+## 📁 Project Structure
+
+```
+Brain-Tumor-Classificaion-CNN-/
+├── notebooks/          # original Kaggle notebook with outputs
+├── src/brain_tumor/    # reusable package
+│   ├── config.py       #   settings from the notebook run
+│   ├── data.py         #   load, resize, encode, split
+│   ├── model.py        #   CNN architecture (+ parameter counter)
+│   ├── metrics.py      #   confusion matrix, precision/recall/F1
+│   ├── plots.py        #   training curves, confusion matrix
+│   └── predict.py      #   single-image inference
+├── scripts/            # download_data.sh · train.py · evaluate.py · predict.py · plot_results.py
+├── configs/            # default.yaml
+├── results/            # metrics.json · classification_report.md · training_history.csv · figures/
+├── docs/               # motivation, dataset, methodology, architecture, results, limitations, …
+├── tests/              # pytest suite (runs without TensorFlow)
+├── data/  models/      # dataset and weights go here (not committed)
+└── assets/             # banner and author photo
+```
