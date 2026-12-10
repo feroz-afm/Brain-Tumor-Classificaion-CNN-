@@ -38,3 +38,10 @@ From the notebook run on Kaggle (Tesla P100). Raw files: [`results/`](../results
 | Accuracy | Loss |
 |:---:|:---:|
 | ![acc](../results/figures/accuracy_curve.png) | ![loss](../results/figures/loss_curve.png) |
+
+## What the numbers say
+- **Pituitary tumors are almost perfectly recognised** (F1 0.98). They sit in a distinctive location (the sella turcica), which makes them visually easy.
+- **Glioma is the hardest class** (recall 0.77). 17 of 93 gliomas were predicted as meningioma. That is the main error in the whole matrix. Both are intra-cranial masses that can look alike on a single 2-D slice.
+- **No-tumor recall is high (0.94)**, but 8 tumors (4 glioma and 4 meningioma) were called "no tumor". These false negatives matter most clinically.
+- **Overfitting appears after ~epoch 30.** Training loss keeps falling (to 0.15), while validation loss stops improving and fluctuates between 0.27 and 0.55. The saved model is the epoch-50 model, not the best epoch (43). Early stopping would likely add 1 to 3 points.
+- With 327 test images, the 95 % confidence interval for 89.0 % accuracy is roughly **±3.4 points**.
