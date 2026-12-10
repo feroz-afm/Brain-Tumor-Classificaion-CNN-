@@ -44,3 +44,12 @@ def load_dataset(cfg: Config, merge_splits: bool = True):
     if merge_splits:
         return np.concatenate([X_tr, X_te]), np.concatenate([y_tr, y_te])
     return (X_tr, y_tr), (X_te, y_te)
+
+
+def encode_labels(y, labels) -> np.ndarray:
+    """Map string labels to one-hot vectors in ``labels`` order."""
+    unknown = sorted(set(y) - set(labels))
+    if unknown:
+        raise ValueError(f"unknown labels: {unknown}")
+    idx = np.array([labels.index(v) for v in y])
+    return np.eye(len(labels), dtype="float32")[idx]
