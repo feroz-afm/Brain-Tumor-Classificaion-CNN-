@@ -24,3 +24,8 @@ The notebook loads all **3,264** images (its printed array shape is `(3264, 150,
 | Test | 327 |
 
 Test-set class counts (from the confusion matrix): glioma 93, meningioma 95, no tumor 52, pituitary 87.
+
+## Example
+<p align="center"><img src="../results/figures/sample_prediction.png" width="320" alt="Coronal T1 MRI from the pituitary_tumor class"></p>
+
+A coronal MRI slice from the `pituitary_tumor` class. The model predicts index 3 (**pituitary**) for it. Note that this image comes from the Training folder, so it is not an unseen test case.
