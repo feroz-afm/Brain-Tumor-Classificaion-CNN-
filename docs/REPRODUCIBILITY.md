@@ -10,3 +10,8 @@ make train        # 50 epochs → models/braintumor.h5, outputs/*.png, outputs/t
 make evaluate     # confusion matrix + metrics.json on the 10 % test split
 python scripts/predict.py "data/brain-tumor-classification-mri/Testing/pituitary_tumor/image(1).jpg"
 ```
+
+- A GPU is strongly recommended. On a P100, an epoch takes ~2 s. On a CPU, expect minutes per epoch.
+- Expect small differences from the recorded numbers (see [LIMITATIONS.md](LIMITATIONS.md) §4).
+- To re-run on Kaggle, open [`notebooks/brain-tumor-classification-cnn.ipynb`](../notebooks/brain-tumor-classification-cnn.ipynb), attach the dataset and enable the GPU.
+- Tests run without TensorFlow: `make dev && make test`.
