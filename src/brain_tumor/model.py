@@ -37,3 +37,17 @@ def build_model(cfg: Config | None = None, num_classes: int = 4):
     model.compile(loss="categorical_crossentropy", optimizer=cfg.optimizer,
                   metrics=["accuracy"])
     return model
+
+
+def count_params(image_size: int = 150, num_classes: int = 4) -> int:
+    """Trainable parameter count of :func:`build_model` without importing TensorFlow."""
+    total, in_ch, size = 0, 3, image_size
+    for filters, pool, _ in CONV_BLOCKS:
+        total += (3 * 3 * in_ch + 1) * filters
+        in_ch, size = filters, size - 2
+        if pool:
+            size //= 2
+    flat = size * size * in_ch
+    for a, b in [(flat, 512), (512, 512), (512, num_classes)]:
+        total += (a + 1) * b
+    return total
