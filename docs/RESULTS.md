@@ -32,3 +32,9 @@ From the notebook run on Kaggle (Tesla P100). Raw files: [`results/`](../results
 | meningioma | 6 | **85** | 4 | 0 |
 | no_tumor | 0 | 2 | **49** | 1 |
 | pituitary | 2 | 0 | 0 | **85** |
+
+## Training curves
+
+| Accuracy | Loss |
+|:---:|:---:|
+| ![acc](../results/figures/accuracy_curve.png) | ![loss](../results/figures/loss_curve.png) |
