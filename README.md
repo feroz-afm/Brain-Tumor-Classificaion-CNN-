@@ -22,3 +22,12 @@
 Brain tumors are diagnosed from MRI scans read by specialist radiologists, and the tumor **type** decides the treatment. This project trains a compact **8-layer CNN (1.28 M parameters)** on 3,264 MRI slices. It sorts each image into **glioma, meningioma, pituitary tumor or no tumor**, and reaches **89.0 % accuracy** on a held-out test split. Pituitary tumors are recognised almost perfectly (F1 0.98).
 
 The original Kaggle notebook has been turned into a clean, tested Python package with scripts to **train, evaluate and predict**, plus full documentation of the data, the model, the results and their limits.
+
+## 💡 Why This Project
+
+- **Clinical need**: distinguishing glioma, meningioma and pituitary tumors early guides surgery and therapy, but expert radiologists are scarce in many regions.
+- **Triage & second opinion**: a fast classifier can prioritise suspicious scans and flag possible misses.
+- **A strong baseline**: a from-scratch CNN shows how far simple deep learning gets before transfer learning or segmentation.
+- **Learning by building**: end-to-end practice with medical imaging, from preprocessing to honest evaluation.
+
+More: [`docs/MOTIVATION.md`](docs/MOTIVATION.md)
