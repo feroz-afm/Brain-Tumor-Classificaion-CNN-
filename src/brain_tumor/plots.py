@@ -22,3 +22,22 @@ def plot_history(history: dict, metric: str = "accuracy", path=None):
     if path:
         fig.savefig(path, dpi=120)
     return fig
+
+
+def plot_confusion(cm, class_names, path=None):
+    fig, ax = plt.subplots(figsize=(6, 5))
+    im = ax.imshow(cm, cmap="Blues")
+    ax.set_xticks(range(len(class_names)), class_names, rotation=30)
+    ax.set_yticks(range(len(class_names)), class_names)
+    thresh = np.max(cm) / 2
+    for i in range(len(class_names)):
+        for j in range(len(class_names)):
+            ax.text(j, i, int(cm[i][j]), ha="center", va="center",
+                    color="white" if cm[i][j] > thresh else "black")
+    ax.set_xlabel("Predicted label")
+    ax.set_ylabel("True label")
+    fig.colorbar(im, ax=ax)
+    fig.tight_layout()
+    if path:
+        fig.savefig(path, dpi=120)
+    return fig
