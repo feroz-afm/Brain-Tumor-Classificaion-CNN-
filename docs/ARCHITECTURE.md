@@ -35,3 +35,8 @@ Input 150×150×3
 | **Total** | | **1,283,716** |
 
 Full Keras summary: [`results/model_summary.txt`](../results/model_summary.txt). The same network is defined in [`src/brain_tumor/model.py`](../src/brain_tumor/model.py), and a test checks that the parameter count matches.
+
+## Design notes
+- **Valid padding** everywhere, so each 3×3 conv shrinks the map by 2 pixels. After the last pooling the map is 1×1, which is why `Flatten` gives only 256 features.
+- **Dropout 0.3** after most blocks fights overfitting on a ~3k-image dataset.
+- The two 512-unit dense layers hold ~31 % of the parameters.
