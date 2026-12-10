@@ -10,3 +10,6 @@ A model that sorts an MRI slice into *glioma / meningioma / pituitary / no tumor
 - help **students** learn what each tumor type looks like.
 
 It is **not** a replacement for a radiologist (see [LIMITATIONS.md](LIMITATIONS.md)).
+
+## Why a CNN
+Convolutional Neural Networks learn spatial features (edges, textures, shapes, then whole structures) directly from pixels. No hand-crafted features are needed. Even a compact CNN trained from scratch can separate the four classes well, which makes it a good **baseline** before moving to transfer learning or segmentation.
