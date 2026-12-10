@@ -11,3 +11,13 @@ MRI images (4 folders) ─▶ OpenCV read + resize 150×150 ─▶ merge Trainin
 - `cv2.imread` → BGR uint8, `cv2.resize` to 150×150.
 - Labels are mapped to indices in the order `glioma, meningioma, no_tumor, pituitary`, then one-hot encoded (`to_categorical`).
 - No pixel scaling and no augmentation are applied. Raw 0–255 values go into the network (see [LIMITATIONS.md](LIMITATIONS.md)).
+
+## 2. Training
+| Setting | Value |
+|---|---|
+| Optimizer | Adam (Keras defaults, lr = 0.001) |
+| Loss | Categorical cross-entropy |
+| Epochs | 50 |
+| Batch size | 32 (Keras default, 83 steps/epoch) |
+| Validation | `validation_split=0.1` |
+| Hardware | Kaggle, Tesla P100-16GB (≈2 s/epoch) |
