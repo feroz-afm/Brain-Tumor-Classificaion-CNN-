@@ -21,3 +21,8 @@ MRI images (4 folders) ─▶ OpenCV read + resize 150×150 ─▶ merge Trainin
 | Batch size | 32 (Keras default, 83 steps/epoch) |
 | Validation | `validation_split=0.1` |
 | Hardware | Kaggle, Tesla P100-16GB (≈2 s/epoch) |
+
+## 3. Evaluation
+- Accuracy and loss curves from `history`.
+- `argmax` predictions on the 327-image test split → confusion matrix → precision, recall and F1 per class ([`src/brain_tumor/metrics.py`](../src/brain_tumor/metrics.py)).
+- A single-image demo on `Training/pituitary_tumor/p (100).jpg`.
