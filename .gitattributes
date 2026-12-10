@@ -1,0 +1,4 @@
+*.ipynb linguist-documentation=false
+*.ipynb -diff
+*.png binary
+*.jpg binary
