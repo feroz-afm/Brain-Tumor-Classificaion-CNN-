@@ -1,0 +1,12 @@
+# Settings used in the notebook run (see src/brain_tumor/config.py)
+data_dir: data/brain-tumor-classification-mri
+model_path: models/braintumor.h5
+output_dir: outputs
+image_size: 150
+test_size: 0.1
+validation_split: 0.1
+random_state: 101
+epochs: 50
+batch_size: 32
+dropout: 0.3
+optimizer: adam
