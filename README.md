@@ -174,3 +174,23 @@ Details: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
 - Louis et al. (2021): WHO CNS5 classification of brain tumors
 
 Full list: [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md)
+
+## 👨‍💻 Author
+
+<table>
+<tr>
+<td width="150" valign="top"><img src="assets/author.jpg" alt="Md Feroz Ahmed" width="140"></td>
+<td valign="top">
+
+**Md Feroz Ahmed**<br>
+AI Engineer & Researcher · CSE, Pundra University of Science & Technology, Bogura, Bangladesh
+
+🌐 **Portfolio:** [feroz-portfolio-h82y.vercel.app](https://feroz-portfolio-h82y.vercel.app/)<br>
+✉️ **Email:** [ferozahmedafm@gmail.com](mailto:ferozahmedafm@gmail.com)<br>
+💼 **LinkedIn:** [md-feroz-ahmed](https://www.linkedin.com/in/md-feroz-ahmed-8126b53aa/)<br>
+📊 **Kaggle:** [mdferozahmedafm](https://www.kaggle.com/mdferozahmedafm)<br>
+🐙 **GitHub:** [@feroz-afm](https://github.com/feroz-afm)
+
+</td>
+</tr>
+</table>
