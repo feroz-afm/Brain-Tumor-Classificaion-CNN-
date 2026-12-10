@@ -18,3 +18,15 @@ def read_image(path, image_size: int) -> np.ndarray:
     if img is None:
         raise ValueError(f"cannot read image: {path}")
     return cv2.resize(img, (image_size, image_size))
+
+
+def load_folder(root, labels, image_size: int):
+    """Load ``root/<label>/*`` images. Returns ``(X, y)`` with string labels."""
+    X, y = [], []
+    for label in labels:
+        folder = Path(root) / label
+        for f in sorted(folder.iterdir()):
+            if f.suffix.lower() in IMAGE_EXTS:
+                X.append(read_image(f, image_size))
+                y.append(label)
+    return np.array(X), np.array(y)
