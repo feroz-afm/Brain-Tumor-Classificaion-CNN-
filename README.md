@@ -148,3 +148,20 @@ make lint
 ```
 
 CI runs Ruff and pytest on Python 3.10 and 3.12. TensorFlow-only tests are skipped automatically when TensorFlow is not installed.
+
+## ⚠️ Limitations
+
+- Training and Testing folders are merged before splitting, so near-duplicate slices may leak into the test set. Use `scripts/train.py --keep-official-test` for a stricter check.
+- There is no pixel normalisation, augmentation or early stopping, and results come from a single run.
+- The test set is small (327 images, about ±3.4 % uncertainty), and the model works on 2-D slices only.
+- **This is a research and learning project, not a diagnostic tool.**
+
+Details: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
+
+## 🛣️ Future Work
+
+- [ ] Normalise inputs, add augmentation (flip, rotate, zoom) and early stopping
+- [ ] Transfer learning with ResNet50 / EfficientNet / DenseNet
+- [ ] Patient-level splits and k-fold cross-validation
+- [ ] Grad-CAM heatmaps to show *where* the model looks
+- [ ] A small web demo (Streamlit or Gradio) for drag-and-drop prediction
