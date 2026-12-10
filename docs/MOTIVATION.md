@@ -13,3 +13,8 @@ It is **not** a replacement for a radiologist (see [LIMITATIONS.md](LIMITATIONS.
 
 ## Why a CNN
 Convolutional Neural Networks learn spatial features (edges, textures, shapes, then whole structures) directly from pixels. No hand-crafted features are needed. Even a compact CNN trained from scratch can separate the four classes well, which makes it a good **baseline** before moving to transfer learning or segmentation.
+
+## Goals of this repository
+1. Build a clear, reproducible CNN baseline on a public MRI dataset.
+2. Report results honestly, with per-class metrics, not only overall accuracy.
+3. Package the notebook into reusable code (`src/brain_tumor`) with tests, so the work can be extended.
