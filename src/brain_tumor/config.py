@@ -22,3 +22,20 @@ class Config:
     batch_size: int = 32
     dropout: float = 0.3
     optimizer: str = "adam"
+
+
+def load_config(path: str | Path | None = None) -> Config:
+    """Return the default config, optionally overridden by a YAML file."""
+    cfg = Config()
+    if path is None:
+        return cfg
+    import yaml
+
+    raw = yaml.safe_load(Path(path).read_text()) or {}
+    for key, value in raw.items():
+        if not hasattr(cfg, key):
+            raise TypeError(f"unknown config key: {key}")
+        if key in ("data_dir", "model_path", "output_dir"):
+            value = Path(value)
+        setattr(cfg, key, value)
+    return cfg
