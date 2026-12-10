@@ -21,3 +21,14 @@ From the notebook run on Kaggle (Tesla P100). Raw files: [`results/`](../results
 | Meningioma | 0.817 | 0.895 | 0.854 | 95 |
 | No tumor | 0.860 | 0.942 | 0.899 | 52 |
 | Pituitary | **0.988** | **0.977** | **0.983** | 87 |
+
+## Confusion matrix
+
+<p align="center"><img src="../results/figures/confusion_matrix.png" width="480" alt="Confusion matrix"></p>
+
+| True ↓ / Pred → | glioma | meningioma | no_tumor | pituitary |
+|---|---:|---:|---:|---:|
+| glioma | **72** | 17 | 4 | 0 |
+| meningioma | 6 | **85** | 4 | 0 |
+| no_tumor | 0 | 2 | **49** | 1 |
+| pituitary | 2 | 0 | 0 | **85** |
