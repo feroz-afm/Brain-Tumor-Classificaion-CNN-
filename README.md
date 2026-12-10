@@ -165,3 +165,12 @@ Details: [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
 - [ ] Patient-level splits and k-fold cross-validation
 - [ ] Grad-CAM heatmaps to show *where* the model looks
 - [ ] A small web demo (Streamlit or Gradio) for drag-and-drop prediction
+
+## 📚 Related Work
+
+- Cheng et al. (2015), *PLoS ONE*: tumor region augmentation, and the figshare brain-tumor dataset
+- Swati et al. (2019), *Comput. Med. Imaging Graph.*, and Deepak & Ameer (2019), *Comput. Biol. Med.*: transfer learning for brain-tumor MRI
+- Simonyan & Zisserman (2015), VGG: stacked 3×3 convolutions · Srivastava et al. (2014): dropout · Kingma & Ba (2015): Adam
+- Louis et al. (2021): WHO CNS5 classification of brain tumors
+
+Full list: [`docs/RELATED_WORK.md`](docs/RELATED_WORK.md)
