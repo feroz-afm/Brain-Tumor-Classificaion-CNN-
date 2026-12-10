@@ -84,3 +84,13 @@ MRI (4 classes) → OpenCV read + resize 150×150 → shuffle (seed 101) → 90/
 | Training | Adam (lr 1e-3), batch 32, 50 epochs, Tesla P100 (~2 s/epoch) |
 
 Details: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+
+## 🗂️ Dataset
+
+[Brain Tumor Classification (MRI)](https://www.kaggle.com/datasets/sartajbhuvaji/brain-tumor-classification-mri) on Kaggle:
+
+| Glioma | Meningioma | No tumor | Pituitary | Total |
+|---:|---:|---:|---:|---:|
+| 926 | 937 | 500 | 901 | **3,264** |
+
+The notebook merges the original Training/Testing folders and re-splits them 90/10. See [`docs/DATASET.md`](docs/DATASET.md).
