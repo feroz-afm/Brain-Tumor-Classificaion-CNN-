@@ -138,3 +138,13 @@ print(predict_image(model, "mri.jpg"))
 ```
 
 Or run the [notebook](notebooks/brain-tumor-classification-cnn.ipynb) on Kaggle with a GPU. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+
+## 🧪 Testing
+
+```bash
+pip install -r requirements-dev.txt
+make test    # data loading, label encoding, split, architecture size, metrics, plots
+make lint
+```
+
+CI runs Ruff and pytest on Python 3.10 and 3.12. TensorFlow-only tests are skipped automatically when TensorFlow is not installed.
