@@ -194,3 +194,24 @@ AI Engineer & Researcher · CSE, Pundra University of Science & Technology, Bogu
 </td>
 </tr>
 </table>
+
+## 📝 Citation
+
+```bibtex
+@software{ahmed2026braintumorcnn,
+  author = {Ahmed, Md Feroz},
+  title  = {Brain Tumor Classification with CNN},
+  year   = {2026},
+  url    = {https://github.com/feroz-afm/Brain-Tumor-Classificaion-CNN-}
+}
+```
+
+## 🤝 Contributing
+
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 📄 License
+
+[Apache License 2.0](LICENSE). The MRI dataset belongs to its Kaggle authors and follows its own license.
+
+<p align="center"><sub>If this project helped you, consider giving it a ⭐</sub></p>
