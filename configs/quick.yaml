@@ -1,0 +1,5 @@
+# Fast smoke test: 5 epochs, smaller images (not comparable with the reported results)
+image_size: 96
+epochs: 5
+output_dir: outputs/quick
+model_path: models/braintumor_quick.h5
