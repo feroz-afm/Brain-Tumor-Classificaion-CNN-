@@ -18,3 +18,20 @@ Input 150×150×3
 ├─ Dense 512 ReLU ─ Dropout 0.3
 └─ Dense 4 Softmax → [glioma, meningioma, no_tumor, pituitary]
 ```
+
+| Layer | Output | Params |
+|---|---|---:|
+| conv2d (64) | 148×148×64 | 1,792 |
+| conv2d_1 (64) | 72×72×64 | 36,928 |
+| conv2d_2 (64) | 70×70×64 | 36,928 |
+| conv2d_3 (128) | 33×33×128 | 73,856 |
+| conv2d_4 (128) | 31×31×128 | 147,584 |
+| conv2d_5 (128) | 13×13×128 | 147,584 |
+| conv2d_6 (128) | 11×11×128 | 147,584 |
+| conv2d_7 (256) | 3×3×256 | 295,168 |
+| dense (512) | 512 | 131,584 |
+| dense_1 (512) | 512 | 262,656 |
+| dense_2 (4) | 4 | 2,052 |
+| **Total** | | **1,283,716** |
+
+Full Keras summary: [`results/model_summary.txt`](../results/model_summary.txt). The same network is defined in [`src/brain_tumor/model.py`](../src/brain_tumor/model.py), and a test checks that the parameter count matches.
