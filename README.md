@@ -48,3 +48,21 @@ More: [`docs/MOTIVATION.md`](docs/MOTIVATION.md)
 | Meningioma | 0.817 | 0.895 | 0.854 |
 | No tumor | 0.860 | 0.942 | 0.899 |
 | **Pituitary** | **0.988** | **0.977** | **0.983** |
+
+<table>
+<tr>
+<td width="50%"><img src="results/figures/accuracy_curve.png" alt="Accuracy curve"><p align="center"><sub>Training vs validation accuracy</sub></p></td>
+<td width="50%"><img src="results/figures/loss_curve.png" alt="Loss curve"><p align="center"><sub>Training vs validation loss</sub></p></td>
+</tr>
+<tr>
+<td><img src="results/figures/confusion_matrix.png" alt="Confusion matrix"><p align="center"><sub>Confusion matrix on the 327-image test split</sub></p></td>
+<td><img src="results/figures/sample_prediction.png" alt="Sample MRI"><p align="center"><sub>Sample MRI (pituitary) → predicted <b>pituitary</b></sub></p></td>
+</tr>
+</table>
+
+**Key findings**
+- The main error is **glioma → meningioma** (17 of 93 gliomas). Both are intracranial masses that look alike on a single 2-D slice.
+- **Overfitting after ~30 epochs**: validation loss plateaus while training loss keeps falling. Early stopping would keep the epoch-43 model (92.9 % val).
+- 8 tumors were predicted as *no tumor*. These clinically important false negatives are the first target for improvement.
+
+Full analysis: [`docs/RESULTS.md`](docs/RESULTS.md)
