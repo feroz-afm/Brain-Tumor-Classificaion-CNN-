@@ -115,3 +115,26 @@ Brain-Tumor-Classificaion-CNN-/
 ├── data/  models/      # dataset and weights go here (not committed)
 └── assets/             # banner and author photo
 ```
+
+## 🚀 Quick Start
+
+```bash
+git clone https://github.com/feroz-afm/Brain-Tumor-Classificaion-CNN-
+cd Brain-Tumor-Classificaion-CNN-
+pip install -r requirements.txt
+make data        # download the Kaggle dataset (needs the Kaggle CLI)
+make train       # train 50 epochs → models/braintumor.h5
+make evaluate    # confusion matrix + metrics on the test split
+python scripts/predict.py path/to/mri.jpg
+```
+
+```python
+from tensorflow import keras
+from brain_tumor.predict import predict_image
+
+model = keras.models.load_model("models/braintumor.h5")
+print(predict_image(model, "mri.jpg"))
+# {'class': 'pituitary', 'confidence': 0.99, 'probabilities': {...}}
+```
+
+Or run the [notebook](notebooks/brain-tumor-classification-cnn.ipynb) on Kaggle with a GPU. See [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
