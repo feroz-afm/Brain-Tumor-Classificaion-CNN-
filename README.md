@@ -31,3 +31,20 @@ The original Kaggle notebook has been turned into a clean, tested Python package
 - **Learning by building**: end-to-end practice with medical imaging, from preprocessing to honest evaluation.
 
 More: [`docs/MOTIVATION.md`](docs/MOTIVATION.md)
+
+## 📊 Results
+
+| Metric | Value |
+|---|---:|
+| **Test accuracy** (327 images) | **89.0 %** |
+| Macro F1 | 0.892 |
+| Best validation accuracy | 92.86 % (epoch 43) |
+| Final train / val accuracy | 94.85 % / 89.46 % |
+| Parameters | 1,283,716 |
+
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Glioma | 0.900 | 0.774 | 0.832 |
+| Meningioma | 0.817 | 0.895 | 0.854 |
+| No tumor | 0.860 | 0.942 | 0.899 |
+| **Pituitary** | **0.988** | **0.977** | **0.983** |
