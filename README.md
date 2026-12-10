@@ -66,3 +66,21 @@ More: [`docs/MOTIVATION.md`](docs/MOTIVATION.md)
 - 8 tumors were predicted as *no tumor*. These clinically important false negatives are the first target for improvement.
 
 Full analysis: [`docs/RESULTS.md`](docs/RESULTS.md)
+
+## 🔬 Methodology
+
+```
+MRI (4 classes) → OpenCV read + resize 150×150 → shuffle (seed 101) → 90/10 split → one-hot
+      → CNN: 8×Conv2D(3×3, ReLU) + MaxPool + Dropout 0.3 → Dense 512 → Dense 512 → Softmax(4)
+      → Adam · categorical cross-entropy · 50 epochs · validation_split 0.1
+      → accuracy/loss curves · confusion matrix · per-class precision/recall/F1
+```
+
+| Stage | Details |
+|---|---|
+| Data | 3,264 MRI images, resized to 150×150×3 |
+| Split | 2,937 train (10 % used for validation) / 327 test |
+| Model | 8 conv layers (64→64→64→128→128→128→128→256), 2 dense layers of 512 |
+| Training | Adam (lr 1e-3), batch 32, 50 epochs, Tesla P100 (~2 s/epoch) |
+
+Details: [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
