@@ -30,3 +30,17 @@ def load_folder(root, labels, image_size: int):
                 X.append(read_image(f, image_size))
                 y.append(label)
     return np.array(X), np.array(y)
+
+
+def load_dataset(cfg: Config, merge_splits: bool = True):
+    """Load Training/ and Testing/ folders.
+
+    The notebook merges both folders and re-splits them randomly
+    (``merge_splits=True``). Set it to ``False`` to keep the official
+    Testing folder as a held-out set instead.
+    """
+    X_tr, y_tr = load_folder(cfg.data_dir / "Training", cfg.labels, cfg.image_size)
+    X_te, y_te = load_folder(cfg.data_dir / "Testing", cfg.labels, cfg.image_size)
+    if merge_splits:
+        return np.concatenate([X_tr, X_te]), np.concatenate([y_tr, y_te])
+    return (X_tr, y_tr), (X_te, y_te)
