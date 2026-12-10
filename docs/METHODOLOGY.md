@@ -26,3 +26,17 @@ MRI images (4 folders) ─▶ OpenCV read + resize 150×150 ─▶ merge Trainin
 - Accuracy and loss curves from `history`.
 - `argmax` predictions on the 327-image test split → confusion matrix → precision, recall and F1 per class ([`src/brain_tumor/metrics.py`](../src/brain_tumor/metrics.py)).
 - A single-image demo on `Training/pituitary_tumor/p (100).jpg`.
+
+## Code mapping
+
+| Notebook step | Code |
+|---|---|
+| load and resize images | `brain_tumor.data.load_dataset` |
+| shuffle + 90/10 split | `brain_tumor.data.split` |
+| one-hot labels | `brain_tumor.data.encode_labels` |
+| Sequential CNN | `brain_tumor.model.build_model` |
+| fit + save + curves | `scripts/train.py` |
+| confusion matrix | `scripts/evaluate.py` |
+| single image | `scripts/predict.py` |
+
+`scripts/train.py --keep-official-test` also lets you train on Training/ and test on the untouched Testing/ folder. This is the stricter protocol.
