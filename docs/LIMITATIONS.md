@@ -4,3 +4,5 @@
 2. **No pixel normalisation.** Images are fed as raw 0–255 values (no `/255`). The model still converges, but scaling usually makes training faster and more stable.
 3. **No augmentation, no early stopping.** The epoch-50 weights are saved, although validation accuracy peaked at epoch 43 (92.86 %) and the loss curves show overfitting after ~30 epochs.
 4. **Single run, unseeded TensorFlow.** Only the split is seeded (`random_state=101`). Weight initialisation and GPU kernels are not, so a re-run will give slightly different numbers.
+5. **Small test set.** 327 images gives about ±3.4 % uncertainty on accuracy.
+6. **The demo prediction is in-sample.** The single-image example uses a file from `Training/`, which the model may have seen during training.
